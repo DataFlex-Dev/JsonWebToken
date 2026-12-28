@@ -43,7 +43,7 @@ Class cWebJWTSessionManager is a cWebSessionManagerStandard
         End
         
         // But if there is a session, validate it.
-        If (DecodeString(oJWT, sSessionKey) < C_JWT_VALID) Begin
+        If (DecodeString(oJWT, sSessionKey) <> C_JWT_VALID) Begin
             Error DFERR_WEBAPP_BAD_SESSION_KEY "Invalid session key."
             Function_Return False
         End
