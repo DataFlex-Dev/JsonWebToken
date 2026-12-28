@@ -3,6 +3,7 @@ Use cJsonObject.pkg
 
 Enum_List
     Define C_JWT_INTERNAL_ERROR for -999
+    Define C_JWT_VERIFICATION_FAILED for -10
     Define C_JWT_NO_KEY_ID_PRESENT for -9
     Define C_JWT_INVALID_PRIVATE_KEY for -8
     Define C_JWT_INVALID_PUBLIC_KEY for -7
@@ -418,8 +419,9 @@ Class cBaseJsonWebToken is a cJsonObject
         End
             
         Get VerifySignatureEx iAlg tJWTPublicKey (UCharArrayToString(ucaData)) to iRetval
+        // Backend codes are positive; never leak them, callers treat negatives as failure.
         If (iRetval <> C_JWT_VALID) ;
-            Function_Return iRetval
+            Function_Return C_JWT_VERIFICATION_FAILED
         
         Function_Return C_JWT_VALID
     End_Function
@@ -509,6 +511,9 @@ Class cBaseJsonWebToken is a cJsonObject
         Case Begin
             Case (iErrorCode = C_JWT_INTERNAL_ERROR)
                 Move "Internal error with the libary and DF." to sErrorCode
+            Case Break
+            Case (iErrorCode = C_JWT_VERIFICATION_FAILED)
+                Move "JsonWebToken signature could not be verified" to sErrorCode
             Case Break
             Case (iErrorCode = C_JWT_EXPIRED)
                 Move "JsonWebToken is expired" to sErrorCode
