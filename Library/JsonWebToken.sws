@@ -1,0 +1,16 @@
+{
+    "df": 26.0,
+    "description": "DataFlex JSON Web Tokens library.",
+    "package": {
+        "version": "1.0.1",
+        "license": "BSD-3-Clause",
+        "install": [
+            "${Programs}/l8w8jwt2.dll",
+            "${Programs}/l8w8jwt264.dll"
+        ]
+    },
+    "paths": {
+        "configFile": "Config.ws",
+        "fileList": "DummyFilelist.cfg"
+    }
+}
